@@ -16,16 +16,12 @@ async function readTextFile(filePath: string) {
     const sortedDescending = sortEntriesByValue(idsToCounts, 'descending')
     const descendingKeys = getKeys(sortedDescending);
 
-    const firstKeyD = descendingKeys[0]
-    const secondKeyD = descendingKeys[1]
-    const thirdKeyD = descendingKeys[2]
+    const [firstKeyD, secondKeyD, thirdKeyD] = descendingKeys;
 
     const sortedAscending = sortEntriesByValue(idsToCounts, 'ascending')
     const ascendingKeys = getKeys(sortedAscending);
 
-    const firstKeyA = ascendingKeys[0];
-    const secondKeyA = ascendingKeys[1];
-    const thirdKeyA = ascendingKeys[2];
+    const [firstKeyA, secondKeyA, thirdKeyA] = ascendingKeys;
 
     const topThreeMostUsed = firstKeyD * secondKeyD * thirdKeyD;
     const topThreeLeastUsed = firstKeyA * secondKeyA * thirdKeyA;
@@ -34,7 +30,7 @@ async function readTextFile(filePath: string) {
     console.log('Top three least used: ', topThreeLeastUsed)
     
   } catch (err) {
-    throw Error(`Error reading file from disk: ${err}.`)
+    throw Error(`File might not exist: ${err}.`)
   }
 }
 
